@@ -1,6 +1,6 @@
 module DateFormat.Languages exposing
     ( Language
-    , english, spanish, dutch, swedish, portuguese, french, finnish, norwegian, greek, italian, slovenian
+    , english, spanish, dutch, swedish, portuguese, french, finnish, norwegian, norwegianBokmål, norwegianNynorsk, greek, italian, slovenian
     , DateLanguage, toDateLanguage
     )
 
@@ -23,7 +23,7 @@ This module exposes `Language` (compatible with `ryannhg/date-format`) and `Date
 
 ### Languages
 
-@docs english, spanish, dutch, swedish, portuguese, french, finnish, norwegian, greek, italian, slovenian
+@docs english, spanish, dutch, swedish, portuguese, french, finnish, norwegian, norwegianBokmål, norwegianNynorsk, greek, italian, slovenian
 
 
 ### Compatibility
@@ -732,19 +732,41 @@ finnish =
 -- Norwegian
 
 
-{-| The Norwegian language!
+{-| The Norwegian language - deprecated synonym for norwegianBokmål.
 -}
 norwegian : Language
 norwegian =
+    norwegianBokmål
+
+
+{-| The Norwegian language (bokmål)!
+-}
+norwegianBokmål : Language
+norwegianBokmål =
     Language
         toNorwegianMonthName
         (toNorwegianMonthName >> String.left 3)
-        toNorwegianWeekdayName
-        (toNorwegianWeekdayName >> String.left 3)
+        toNorwegianBokmålWeekdayName
+        (toNorwegianBokmålWeekdayName >> String.left 3)
         toNorwegianAmPm
         toNorwegianOrdinalSuffix
 
 
+{-| The Norwegian language (nynorsk)!
+-}
+norwegianNynorsk : Language
+norwegianNynorsk =
+    Language
+        toNorwegianMonthName
+        (toNorwegianMonthName >> String.left 3)
+        toNorwegianNynorskWeekdayName
+        (toNorwegianNynorskWeekdayName >> String.left 3)
+        toNorwegianAmPm
+        toNorwegianOrdinalSuffix
+
+
+{-| No differences between bokmål and nynorsk
+-}
 toNorwegianMonthName : Time.Month -> String
 toNorwegianMonthName month =
     case month of
@@ -785,8 +807,8 @@ toNorwegianMonthName month =
             "desember"
 
 
-toNorwegianWeekdayName : Time.Weekday -> String
-toNorwegianWeekdayName weekday =
+toNorwegianBokmålWeekdayName : Time.Weekday -> String
+toNorwegianBokmålWeekdayName weekday =
     case weekday of
         Mon ->
             "mandag"
@@ -810,12 +832,41 @@ toNorwegianWeekdayName weekday =
             "søndag"
 
 
+toNorwegianNynorskWeekdayName : Time.Weekday -> String
+toNorwegianNynorskWeekdayName weekday =
+    case weekday of
+        Mon ->
+            "måndag"
+
+        Tue ->
+            "tysdag"
+
+        Wed ->
+            "onsdag"
+
+        Thu ->
+            "torsdag"
+
+        Fri ->
+            "fredag"
+
+        Sat ->
+            "laurdag"
+
+        Sun ->
+            "søndag"
+
+
+{-| No differences between bokmål and nynorsk
+-}
 toNorwegianAmPm : Int -> String
 toNorwegianAmPm _ =
     -- Norwegian uses 24h formatting only.
     ""
 
 
+{-| No differences between bokmål and nynorsk
+-}
 toNorwegianOrdinalSuffix : Int -> String
 toNorwegianOrdinalSuffix _ =
     "."
